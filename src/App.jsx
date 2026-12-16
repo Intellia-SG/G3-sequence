@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { stopNarration } from './utils/audio';
 import FloatingNumbers from './components/FloatingNumbers';
 import IntroScreen from './components/IntroScreen';
@@ -13,7 +13,7 @@ const JOURNEY_ITEMS = [
   { icon: '🔍', label: 'Wonder' },
   { icon: '📖', label: 'Story' },
   { icon: '🧪', label: 'Simulate' },
-  { icon: '🎮', label: 'Play' },
+  { icon: '🎮', label: 'Practice' },
   { icon: '📓', label: 'Reflect' },
 ];
 
@@ -35,10 +35,21 @@ export default function App() {
     setPlayStats(null);
   }, []);
 
+  const goToPhase = useCallback((targetPhase) => {
+    stopNarration();
+    setPhase(targetPhase);
+  }, []);
+
   const renderPhase = () => {
     switch (phase) {
       case 'intro':
-        return <IntroScreen onStart={() => setPhase('wonder')} audioEnabled={audioEnabled} />;
+        return (
+          <IntroScreen
+            onStart={() => setPhase('wonder')}
+            onSelectPhase={goToPhase}
+            audioEnabled={audioEnabled}
+          />
+        );
       case 'wonder':
         return <WonderPhase onComplete={() => setPhase('story')} audioEnabled={audioEnabled} />;
       case 'story':
@@ -74,10 +85,12 @@ export default function App() {
         </button>
       )}
 
-      {/* Audio Toggle */}
-      <button className="audio-toggle-btn" onClick={toggleAudio}>
-        {audioEnabled ? '🔊' : '🔇'}
-      </button>
+      {/* Audio Toggle (floating on Intro screen) */}
+      {phase === 'intro' && (
+        <button className="audio-toggle-btn" onClick={toggleAudio} title={audioEnabled ? 'Mute Audio' : 'Unmute Audio'}>
+          {audioEnabled ? '🔊' : '🔇'}
+        </button>
+      )}
 
       {/* Journey Bar */}
       {phase !== 'intro' && (
@@ -87,18 +100,32 @@ export default function App() {
             const isCompleted = idx < currentIndex;
             return (
               <div key={idx} style={{ display: 'flex', alignItems: 'center' }}>
-                <div className={`journey-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}>
+                <button
+                  type="button"
+                  onClick={() => goToPhase(PHASES[idx + 1])}
+                  title={`Go to ${item.label}`}
+                  className={`journey-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}
+                >
                   <div className="journey-step-dot">{isCompleted ? '✓' : idx + 1}</div>
                   <div className="journey-step-label" style={{ display: isActive ? 'block' : 'none' }}>
                     {item.label}
                   </div>
-                </div>
+                </button>
                 {idx < JOURNEY_ITEMS.length - 1 && (
                   <div className={`journey-connector ${isCompleted ? 'filled' : ''}`} />
                 )}
               </div>
             );
           })}
+          <div className="journey-audio-divider" />
+          <button
+            className="journey-audio-btn"
+            onClick={toggleAudio}
+            title={audioEnabled ? 'Mute Audio' : 'Unmute Audio'}
+            aria-label={audioEnabled ? 'Mute Audio' : 'Unmute Audio'}
+          >
+            {audioEnabled ? '🔊' : '🔇'}
+          </button>
         </div>
       )}
 

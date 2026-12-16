@@ -2,9 +2,17 @@ import fs from 'fs';
 import path from 'path';
 import https from 'https';
 import crypto from 'crypto';
-import dotenv from 'dotenv';
 
-dotenv.config({ path: '.env.local' });
+// Load .env.local if present without requiring dotenv
+const envPath = path.join(process.cwd(), '.env.local');
+if (fs.existsSync(envPath)) {
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const match = line.match(/^\s*([^#=]+?)\s*=\s*(.*)\s*$/);
+    if (match && !process.env[match[1]]) {
+      process.env[match[1]] = match[2].replace(/^['"]|['"]$/g, '');
+    }
+  }
+}
 
 const API_KEY = process.env.VITE_ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY;
 const VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2'; // Alice
@@ -68,7 +76,8 @@ const phrases = [
   { text: "Correct! The numbers are getting smaller.", style: 'celebration' },
   { text: "You built a perfect pattern!", style: 'celebration' },
 
-  // Play Worlds
+  // Play / Practice Worlds
+  { text: "Choose a world to start practicing number patterns!", style: 'encouragement' },
   { text: "Welcome to Number Town!", style: 'encouragement' },
   { text: "Welcome to Pattern Park!", style: 'encouragement' },
   { text: "Welcome to Sequence Sea!", style: 'encouragement' },
@@ -81,18 +90,28 @@ const phrases = [
   { text: "Welcome to Master Palace!", style: 'encouragement' },
   { text: "Answer the questions. You can do it!", style: 'instruction' },
 
-  // Play Actions
+  // Play / Practice Actions
+  { text: "What is the missing number in this pattern?", style: 'question' },
   { text: "Correct! Well done!", style: 'celebration' },
+  { text: "Not quite! Look closely at the pattern.", style: 'statement' },
   { text: "Try the next one!", style: 'encouragement' },
-  
-  // Play Complete (Variations)
-  { text: "You completed Number Town with three stars!", style: 'celebration' },
-  { text: "You completed Number Town with two stars!", style: 'celebration' },
-  { text: "You completed Number Town with one stars!", style: 'celebration' }, // (sic based on function return)
-  { text: "You completed Number Town with zero stars!", style: 'celebration' },
-  // Let's generate a fallback for World Complete and wrong answer since they are dynamic
-  // For the sake of this pipeline script, we will omit the fully dynamic combinations and just assume they will fallback to silent if missing, 
-  // or we can pre-generate common ones. 
+  { text: "Out of hearts! Don't worry, try again!", style: 'encouragement' },
+
+  // Play / Practice Complete (All 10 worlds + star lines)
+  { text: "You completed Number Town!", style: 'celebration' },
+  { text: "You completed Pattern Park!", style: 'celebration' },
+  { text: "You completed Sequence Sea!", style: 'celebration' },
+  { text: "You completed Cloud City!", style: 'celebration' },
+  { text: "You completed Math Mountain!", style: 'celebration' },
+  { text: "You completed Digit Desert!", style: 'celebration' },
+  { text: "You completed Logic Lair!", style: 'celebration' },
+  { text: "You completed Crystal Cave!", style: 'celebration' },
+  { text: "You completed Rainbow Road!", style: 'celebration' },
+  { text: "You completed Master Palace!", style: 'celebration' },
+  { text: "You earned three stars!", style: 'celebration' },
+  { text: "You earned two stars!", style: 'celebration' },
+  { text: "You earned one star!", style: 'celebration' },
+  { text: "Keep practicing to earn stars!", style: 'encouragement' },
   
   // Reflect
   { text: "What did you learn about number patterns?", style: 'question' },

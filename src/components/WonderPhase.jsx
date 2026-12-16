@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { narrate } from '../utils/audio';
-import { wonderNarration, wonderDiscoverNarration } from '../utils/narration';
+import { wonderNarration } from '../utils/narration';
 
 const WONDER_QUESTIONS = [
   {
@@ -35,9 +35,6 @@ export default function WonderPhase({ onComplete, audioEnabled }) {
 
   const handleNext = () => {
     narrationRef.current?.cancel();
-    if (audioEnabled) {
-      narrate(wonderDiscoverNarration(), true);
-    }
     onComplete();
   };
 
