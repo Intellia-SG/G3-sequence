@@ -53,6 +53,7 @@ function playNextSegment() {
   }
 
   currentAudio = new Audio(url);
+  preloadNext();
   const playPromise = currentAudio.play();
   if (playPromise !== undefined) {
     playPromise.catch(e => {
@@ -116,7 +117,9 @@ function beep(freq, duration, type = 'sine', vol = 0.2) {
     gain.gain.setValueAtTime(vol, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
     osc.start(); osc.stop(ctx.currentTime + duration);
-  } catch(e) {}
+  } catch {
+    // Ignore audio context errors when blocked by browser autoplay policy
+  }
 }
 
 export const sounds = {

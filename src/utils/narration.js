@@ -54,21 +54,34 @@ export function simulateStation5Intro() {
   return [instruct("Let's build a pattern! Follow the rule and pick the next numbers.")];
 }
 
+export function practiceMapIntro() {
+  return [cheer("Choose a world to start practicing number patterns!")];
+}
 export function playWorldIntro(worldName) {
   return [cheer(`Welcome to ${worldName}!`), instruct("Answer the questions. You can do it!")];
 }
-export function playReadQuestion(questionText) {
-  return [ask(questionText)];
+export function playReadQuestion() {
+  return [ask("What is the missing number in this pattern?")];
 }
 export function playCorrectNarration() {
   return [celebrate("Correct! Well done!")];
 }
-export function playWrongNarration(correctAnswer) {
-  return [say(`Not quite. The answer is ${correctAnswer}.`), cheer("Try the next one!")];
+export function playWrongNarration() {
+  return [say("Not quite! Look closely at the pattern."), cheer("Try the next one!")];
+}
+export function playOutOfHearts() {
+  return [cheer("Out of hearts! Don't worry, try again!")];
 }
 export function playWorldComplete(worldName, stars) {
-  const starText = stars === 3 ? 'three' : stars === 2 ? 'two' : stars === 1 ? 'one' : 'zero';
-  return [celebrate(`You completed ${worldName} with ${starText} stars!`)];
+  const starLine =
+    stars === 3
+      ? "You earned three stars!"
+      : stars === 2
+      ? "You earned two stars!"
+      : stars === 1
+      ? "You earned one star!"
+      : "Keep practicing to earn stars!";
+  return [celebrate(`You completed ${worldName}!`), celebrate(starLine)];
 }
 export function reflectNarration() {
   return [ask("What did you learn about number patterns?"), say("How confident do you feel about number patterns?")];

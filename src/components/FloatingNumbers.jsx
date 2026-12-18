@@ -1,24 +1,31 @@
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
+
+const PATTERN_TOKENS = [
+  '2', '4', '6', '8', '10',
+  '5', '15', '20', '25',
+  '30', '40', '50',
+  '100', '200', '300', '400',
+  '1000', '2000', '3000', '4000',
+  '+2', '+5', '+10', '+100', '-10'
+];
+
+const FLOATING_ITEMS = Array.from({ length: 24 }).map((_, i) => ({
+  id: i,
+  num: PATTERN_TOKENS[i % PATTERN_TOKENS.length],
+  left: `${(i * 4.2 + (i % 3) * 3) % 94 + 2}%`,
+  top: `${(i * 13 + (i % 5) * 7) % 90 + 4}%`,
+  animationDelay: `${-(i * 1.4)}s`,
+  animationDuration: `${14 + (i % 6) * 3}s`,
+  fontSize: `${1.8 + (i % 4) * 0.65}rem`,
+  opacity: 0.09 + (i % 4) * 0.025
+}));
 
 const FloatingNumbers = () => {
-  const numbers = useMemo(() => {
-    return Array.from({ length: 15 }).map((_, i) => ({
-      id: i,
-      num: Math.floor(Math.random() * 9000) + 1000,
-      left: `${Math.random() * 100}%`,
-      top: `${Math.random() * 100}%`,
-      animationDelay: `${Math.random() * -20}s`,
-      animationDuration: `${15 + Math.random() * 15}s`,
-      fontSize: `${2 + Math.random() * 3}rem`,
-      opacity: 0.02 + Math.random() * 0.05
-    }));
-  }, []);
-
   return (
-    <div className="floating-numbers">
-      {numbers.map(n => (
-        <div 
-          key={n.id} 
+    <div className="floating-numbers" aria-hidden="true">
+      {FLOATING_ITEMS.map(n => (
+        <div
+          key={n.id}
           className="floating-number"
           style={{
             left: n.left,

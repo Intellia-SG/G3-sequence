@@ -4,35 +4,40 @@ import { getStoryNarration } from '../utils/narration';
 
 const STORY_SLIDES = [
   {
-    image: '/portraits/john.png',
+    image: '/scenes/train_station.jpg',
+    avatar: '/portraits/john.png',
     title: "At the Train Station",
     text: "John is waiting at the train station. The display shows trains arriving at minutes 5, 10, 15, 20. Can you see the pattern? The trains come every 5 minutes!",
     highlight: '"Plus 5 each time"',
     mascotText: "That's an ascending pattern! 🚂",
   },
   {
-    image: '/portraits/sarah.png',
+    image: '/scenes/apple_market.jpg',
+    avatar: '/portraits/sarah.png',
     title: "At the Market",
     text: "Sarah visits the market. Apples cost 100, 200, 300, 400 cents. The price goes up by 100 each time. That is a number pattern!",
     highlight: '"100, 200, 300, 400..."',
     mascotText: "Counting by hundreds! 🍎",
   },
   {
-    image: '/portraits/mike.png',
+    image: '/scenes/climbing_stairs.jpg',
+    avatar: '/portraits/mike.png',
     title: "Climbing Stairs",
     text: "Mike counts the steps on a staircase: 2, 4, 6, 8, 10. Each step adds 2 more. When we add the same number each time, that is an ascending pattern.",
     highlight: '"2, 4, 6, 8, 10"',
     mascotText: "Skip counting by twos! 👟",
   },
   {
-    image: '/portraits/aisha.png',
+    image: '/scenes/sticker_sharing.jpg',
+    avatar: '/portraits/aisha.png',
     title: "Sharing Stickers",
     text: "Aisha has 50 stickers. She gives away 10 each day: 50, 40, 30, 20, 10. When we subtract the same number each time, that is a descending pattern.",
     highlight: '"Minus 10 each time"',
     mascotText: "Going backwards! ⭐",
   },
   {
-    image: '/portraits/luca.png',
+    image: '/scenes/house_street.jpg',
+    avatar: '/portraits/luca.png',
     title: "House Numbers",
     text: "Luca looks at house numbers: 1000, 2000, 3000, 4000. Wow! Counting by thousands! The rule is plus 1000.",
     highlight: '"1000, 2000, 3000..."',
@@ -40,6 +45,7 @@ const STORY_SLIDES = [
   },
   {
     image: '/hero.png',
+    avatar: null,
     title: "Your Turn!",
     text: "Now you know what number patterns are! Patterns are everywhere, and you can find them! Let us practice making patterns ourselves.",
     highlight: '"Time to build sequences!"',
@@ -101,7 +107,13 @@ export default function StoryPhase({ onComplete, audioEnabled }) {
           <div className="story-highlight">{slide.highlight}</div>
           
           <div className="mascot-bubble">
-            <div className="mascot-avatar">✨</div>
+            <div className="mascot-avatar" style={{ overflow: 'hidden' }}>
+              {slide.avatar ? (
+                <img src={slide.avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              ) : (
+                '✨'
+              )}
+            </div>
             <div className="mascot-text">{slide.mascotText}</div>
           </div>
           

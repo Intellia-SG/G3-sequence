@@ -31,12 +31,12 @@ const diffParams = {
   1: { steps: [2, 5], maxStart: 50 },
   2: { steps: [10], maxStart: 200 },
   3: { steps: [100], maxStart: 5000 },
-  4: { steps: [1000], maxStart: 5000 },
+  4: { steps: [1000], maxStart: 9000 },
   5: { steps: [2, 5, 10, 100, 1000], maxStart: 8000 }
 };
 
 function genSequence(diff, isDescending = false) {
-  const { steps, maxStart } = diffParams[Math.ceil(diff / 2)] || diffParams[5];
+  const { steps, maxStart } = diffParams[diff] || diffParams[5];
   const step = pick(steps);
   
   let start;
@@ -62,7 +62,7 @@ export function generateSessionQuestions() {
     for (let q = 0; q < 10; q++) {
       const diff = Math.min(5, Math.ceil((world * 10 + q + 1) / 20));
       const isDesc = Math.random() > 0.5;
-      const { seq, step } = genSequence(diff, isDesc);
+      const { seq } = genSequence(diff, isDesc);
       
       const missingIndex = Math.floor(Math.random() * 5);
       const correctAnswer = seq[missingIndex];
